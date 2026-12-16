@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>TENKAI BOARD｜KEIRIN GP 2026</title>
+<title>TENKAI BOARD｜2026KEIRIN GP</title>
 <meta name="description" content="競輪の並び予想を、車番チップをドラッグ＆タップするだけで直感的に組み立てられる無料ツール。">
 <link rel="icon" type="image/jpeg" href="favicon.jpg">
 <link rel="apple-touch-icon" href="favicon.jpg">
@@ -209,14 +209,28 @@ footer.boardFooter{
 /* GP版：番号と苗字を2段に配置。3文字の苗字も横一列に収める。 */
 .siteHero h1 span{ display:block; font:inherit; }
 .gp-note{ font-size:12px; color:rgba(242,234,217,.65); }
-.chip{ width:40px; height:30px; margin-left:-20px; margin-top:-15px; flex-direction:column; gap:1px; padding:0; border-width:2px; border-radius:5px; }
-.chip .num{ font-size:11px; }
+.chip{ width:42px; height:42px; margin-left:-21px; margin-top:-21px; flex-direction:column; gap:2px; padding:0; border-width:2px; border-radius:8px; }
+.chip .num{ font-size:12px; }
 .chip .rider-name{ font-size:11px; line-height:1; white-space:nowrap; letter-spacing:0; }
 @media (max-width:480px){
-  .chip{ width:34px; height:26px; margin-left:-17px; margin-top:-13px; border-width:1px; border-radius:4px; }
-  .chip .num{ font-size:10px; }
-  .chip .rider-name{ font-size:10px; }
+  .chip{ width:30px; height:30px; margin-left:-15px; margin-top:-15px; border-width:1px; border-radius:6px; gap:1px; }
+  .chip .num{ font-size:9px; }
+  .chip .rider-name{ font-size:8px; }
 }
+
+/* ページ切り替えリンク */
+.pageSwitch{
+  display:flex; justify-content:center; align-items:center;
+  margin:0 auto 18px; padding:0 16px;
+}
+.pageSwitch a{
+  display:inline-block; padding:8px 16px;
+  border:1px solid rgba(224,184,74,.55); border-radius:999px;
+  color:var(--accent); text-decoration:none;
+  font-size:12px; font-weight:700; letter-spacing:.02em;
+}
+.pageSwitch a:hover{ background:rgba(224,184,74,.10); }
+
 </style>
 <style>
 /* 横向きのタッチ端末ではボードを表示領域いっぱいに使う。 */
@@ -232,9 +246,9 @@ body.phone-landscape .field-wrap{ flex:1; min-height:0; aspect-ratio:auto; margi
 body.phone-landscape .boardFooter{ flex:none; padding:5px 6px; gap:0; }
 body.phone-landscape .controls{ flex-wrap:nowrap; justify-content:center; gap:5px; }
 body.phone-landscape button{ font-size:10px; padding:6px 8px; white-space:nowrap; }
-body.phone-landscape .chip{ width:34px; height:26px; margin-left:-17px; margin-top:-13px; border-width:1px; border-radius:4px; }
-body.phone-landscape .chip .num,
-body.phone-landscape .chip .rider-name{ font-size:10px; }
+body.phone-landscape .chip{ width:30px; height:30px; margin-left:-15px; margin-top:-15px; border-width:1px; border-radius:6px; gap:1px; }
+body.phone-landscape .chip .num{ font-size:9px; }
+body.phone-landscape .chip .rider-name{ font-size:8px; }
 </style>
 </head>
 <body>
@@ -243,7 +257,7 @@ body.phone-landscape .chip .rider-name{ font-size:10px; }
   <div class="siteHero-inner">
     <h1><span>KEIRINグランプリ</span><span>2026</span><span>TENKAI BOARD</span></h1>
     <p class="lead">車番を動かして、展開を組み立てる。</p>
-    <p class="gp-note">選手名は表示確認用の仮名です。</p>
+    <nav class="pageSwitch" aria-label="ページ切り替え"><a href="/">通常版 TENKAI BOARD へ戻る</a></nav>
   </div>
 </header>
 
@@ -294,8 +308,8 @@ body.phone-landscape .chip .rider-name{ font-size:10px; }
 <script>
 (function(){
   const NUMS = [1,2,3,4,5,6,7,8,9];
-  // 出場選手と車番が決まり次第、この苗字を差し替える。
-  const RIDER_NAMES = {1:'山田',2:'佐々木',3:'山田',4:'佐々木',5:'山田',6:'佐々木',7:'山田',8:'佐々木',9:'山田'};
+  // KEIRINグランプリ2026 出場選手・車番
+  const RIDER_NAMES = {1:'古性',2:'犬伏',3:'山口',4:'眞杉',5:'石原',6:'松浦',7:'吉田',8:'深谷',9:'脇本'};
   const field = document.getElementById('field');
   const trackSvg = document.getElementById('trackSvg');
   const connSvg = document.getElementById('connSvg');
@@ -506,7 +520,7 @@ body.phone-landscape .chip .rider-name{ font-size:10px; }
       const name = document.createElement('div');
       name.className = 'rider-name'; name.textContent = RIDER_NAMES[n];
       el.append(number, name);
-      el.setAttribute('aria-label', n+'番 '+RIDER_NAMES[n]+'（仮名）');
+      el.setAttribute('aria-label', n+'番 '+RIDER_NAMES[n]);
       field.appendChild(el);
       positionChip(n);
       attachDrag(el, n);
