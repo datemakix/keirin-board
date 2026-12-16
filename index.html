@@ -259,6 +259,20 @@ body.phone-landscape #boardStatus{ position:absolute; width:1px; height:1px; min
 body.phone-portrait .app{ height:auto; }
 body.phone-portrait .field-wrap{ flex:none; aspect-ratio:1000 / 500; }
 body.phone-portrait .chip{ width:30px; height:30px; margin-left:-15px; margin-top:-15px; font-size:12px; border-radius:6px; }
+
+/* ページ切り替えリンク */
+.pageSwitch{
+  display:flex; justify-content:center; align-items:center;
+  margin:0 auto 18px; padding:0 16px;
+}
+.pageSwitch a{
+  display:inline-block; padding:8px 16px;
+  border:1px solid rgba(224,184,74,.55); border-radius:999px;
+  color:var(--accent); text-decoration:none;
+  font-size:12px; font-weight:700; letter-spacing:.02em;
+}
+.pageSwitch a:hover{ background:rgba(224,184,74,.10); }
+
 </style>
 <!-- SNSで共有したときの表示 -->
 <meta property="og:type" content="website">
@@ -279,6 +293,7 @@ body.phone-portrait .chip{ width:30px; height:30px; margin-left:-15px; margin-to
   <div class="siteHero-inner">
     <h1>TENKAI BOARD</h1>
     <p class="lead">車番を動かして、展開を組み立てる。</p>
+    <nav class="pageSwitch" aria-label="ページ切り替え"><a href="/keiringp2026">KEIRINグランプリ2026 特設版</a></nav>
   </div>
 </header>
 
